@@ -967,6 +967,14 @@
       pointer-events: none;
       overflow: visible;
     }
+    .mul2d-table.div-compact td {
+      width: 34px;
+      height: 29px;
+      font-size: 1.22rem;
+    }
+    .mul2d-table.div-compact .div-curve-svg {
+      height: 31px;
+    }
 
     /* クロス集計表 */
     .cross-table {
@@ -1335,7 +1343,12 @@
           { id: "div_zero", grade: "3", badge: "3年", name: "0の わり算（0や1の わり算）" },
           { id: "div_rem", grade: "3", badge: "3年", name: "あまりのある わり算（九九とひき算の枠）" },
           { id: "g4_div_1d", grade: "4", badge: "4年", name: "わり算の 筆算①（2けた÷1けた・たてる→かける→ひく→おろす）" },
-          { id: "g4_div_2d", grade: "4", badge: "4年", name: "わり算の 筆算②（2けた÷2けた・見当をつける）" },
+          { id: "g4_div_1d_rem", grade: "4", badge: "4年", name: "わり算の 筆算②（2けた÷1けた・十の位にあまる／あまりあり）" },
+          { id: "g4_div_3d1d", grade: "4", badge: "4年", name: "わり算の 筆算③（3けた÷1けた・商が2けた・3けた・0がたつ）" },
+          { id: "g4_div_2d", grade: "4", badge: "4年", name: "わり算の 筆算④（2けた÷2けた・見当をつける）" },
+          { id: "g4_div_2d_adj", grade: "4", badge: "4年", name: "わり算の 筆算⑤（2けた÷2けた・仮商の修正とあまり）" },
+          { id: "g4_div_3d2d", grade: "4", badge: "4年", name: "わり算の 筆算⑥（3けた÷2けた・商が1けた・2けた・0がたつ）" },
+          { id: "g4_div_prop", grade: "4", badge: "4年", name: "わり算の せいしつ（0をけして 計算・あまりの 0に注意）" },
           { id: "g4_calc_order", grade: "4", badge: "4年", name: "計算の きまり（（　）や ×÷を さきに計算）" }
         ]
       },
@@ -5763,41 +5776,168 @@
         return wrapSheet(title, pageLabel, 'problems-grid', itemsHtml);
       }
 
-      // 【4年③】わり算の 筆算①（2けた÷1けた）
+      // 4年 わり算の筆算 共通レンダラ（1マス1数字・空位省略対応・A4収まり最適化）
+      function renderDivHissanTable(dvd, dvr, opts = {}) {
+        const isRei = !!opts.isRei;
+        const level = opts.level || 'step1';
+        const showSteps = opts.showSteps !== undefined ? opts.showSteps : (isRei || level !== 'step3');
+        const compact = !!opts.compact;
+        const traceMode = opts.traceMode || 'firstStep'; // 'firstStep' | 'firstProdOnly'
+
+        const dvdStr = String(dvd);
+        const dvrStr = String(dvr);
+        const N = dvdStr.length;
+        const M = dvrStr.length;
+        const totalCols = M + N;
+        const dvdDigits = dvdStr.split('').map(Number);
+        const dvrDigits = dvrStr.split('').map(Number);
+
+        const qDigits = Array(N).fill(null);
+        const rows = []; // { type: 'prod'|'rem', cells: Array(totalCols).fill(null), isFirstStep: bool, lineCols: Set }
+        let cur = 0;
+        let started = false;
+        let firstStepDone = false;
+
+        for (let pos = 0; pos < N; pos++) {
+          cur = cur * 10 + dvdDigits[pos];
+          if (!started) {
+            if (cur < dvr) continue;
+            started = true;
+          }
+          const qd = Math.floor(cur / dvr);
+          qDigits[pos] = qd;
+
+          if (qd > 0) {
+            const prod = qd * dvr;
+            const rem = cur - prod;
+            const isFirst = !firstStepDone;
+            firstStepDone = true;
+
+            const prodCells = Array(totalCols).fill(null);
+            const pStr = String(prod);
+            const lineCols = new Set();
+            for (let k = 0; k < pStr.length; k++) {
+              const col = M + pos - (pStr.length - 1 - k);
+              prodCells[col] = { val: Number(pStr[k]), trace: isRei || (level === 'step1' && isFirst) };
+              lineCols.add(col);
+            }
+            if (pos < N - 1 && showSteps) {
+              prodCells[M + pos + 1] = { arrow: true };
+            }
+            rows.push({ type: 'prod', cells: prodCells, lineCols });
+
+            const remCells = Array(totalCols).fill(null);
+            if (pos === N - 1) {
+              const rStr = String(rem);
+              for (let k = 0; k < rStr.length; k++) {
+                const col = M + pos - (rStr.length - 1 - k);
+                remCells[col] = { val: Number(rStr[k]), trace: isRei };
+              }
+            } else {
+              if (rem > 0) {
+                const rStr = String(rem);
+                for (let k = 0; k < rStr.length; k++) {
+                  const col = M + pos - (rStr.length - 1 - k);
+                  remCells[col] = { val: Number(rStr[k]), trace: isRei };
+                }
+              }
+              remCells[M + pos + 1] = { literal: dvdDigits[pos + 1] };
+            }
+            rows.push({ type: 'rem', cells: remCells });
+            cur = rem;
+          } else {
+            // 商に0が立つ（空位）: 0をかけひきする段を省略し、次の位をおろす
+            if (pos < N - 1) {
+              const lastProd = rows[rows.length - 2];
+              const lastRem = rows[rows.length - 1];
+              if (lastProd && showSteps) {
+                lastProd.cells[M + pos + 1] = { arrow: true };
+              }
+              if (lastRem) {
+                lastRem.cells[M + pos + 1] = { literal: dvdDigits[pos + 1] };
+              }
+            }
+          }
+        }
+
+        const firstQPos = qDigits.findIndex(v => v !== null);
+        const divCurveSvg = compact
+          ? '<svg class="div-curve-svg" viewBox="0 0 20 31"><path d="M 0 1 C 4.5 8, 3.5 22, -2 30" fill="none" stroke="#18181b" stroke-width="2" stroke-linecap="round"/></svg>'
+          : '<svg class="div-curve-svg" viewBox="0 0 20 40"><path d="M 0 1 C 4.5 10, 3.5 28, -2 38" fill="none" stroke="#18181b" stroke-width="2" stroke-linecap="round"/></svg>';
+
+        let html = `<table class="mul2d-table${compact ? ' div-compact' : ''}" style="${compact ? '' : 'font-size:1.35rem;'}">`;
+        // 商の行
+        html += '<tr>';
+        for (let c = 0; c < M; c++) html += '<td class="blank"></td>';
+        for (let pos = 0; pos < N; pos++) {
+          if (qDigits[pos] === null) {
+            html += '<td class="blank"></td>';
+          } else {
+            const traceQ = isRei || (level === 'step1' && traceMode === 'firstStep' && pos === firstQPos);
+            html += `<td>${cellVal(qDigits[pos], traceQ)}</td>`;
+          }
+        }
+        html += '</tr>';
+
+        // わる数 ) わられる数 の行
+        html += '<tr>';
+        for (let c = 0; c < M; c++) {
+          const pad = (c === M - 1) ? 'padding-right:6px;' : '';
+          html += `<td class="op" style="${pad}">${dvrDigits[c]}</td>`;
+        }
+        for (let pos = 0; pos < N; pos++) {
+          if (pos === 0) {
+            html += `<td class="div-sign" style="border-top:2px solid #18181b;">${divCurveSvg}${dvdDigits[pos]}</td>`;
+          } else {
+            html += `<td style="border-top:2px solid #18181b;">${dvdDigits[pos]}</td>`;
+          }
+        }
+        html += '</tr>';
+
+        // 途中計算・あまりの行
+        for (const row of rows) {
+          html += '<tr>';
+          for (let c = 0; c < totalCols; c++) {
+            const cell = row.cells[c];
+            const subLine = (row.type === 'prod' && row.lineCols && row.lineCols.has(c)) ? 'border-bottom:1.6px solid var(--ink);' : '';
+            if (!cell) {
+              html += `<td class="blank" style="${subLine}"></td>`;
+            } else if (cell.arrow) {
+              html += `<td class="blank" style="font-size:0.85rem; color:#71717a; ${subLine}">↓</td>`;
+            } else if (cell.literal !== undefined) {
+              html += `<td style="${subLine}">${cell.literal}</td>`;
+            } else {
+              html += `<td style="${subLine}">${cellVal(cell.val, cell.trace)}</td>`;
+            }
+          }
+          html += '</tr>';
+        }
+
+        html += '</table>';
+        return html;
+      }
+
+      // 【4年③】わり算の 筆算①（2けた÷1けた・基本）
       if (unit === 'g4_div_1d') {
         const title = 'わり算の 筆算①（2けた÷1けた・たてる→かける→ひく→おろす）';
         const cand = [
           { dvd: 48, dvr: 2 }, { dvd: 69, dvr: 3 }, { dvd: 84, dvr: 4 },
-          { dvd: 63, dvr: 3 }, { dvd: 55, dvr: 5 }, { dvd: 96, dvr: 3 }, { dvd: 88, dvr: 4 }
+          { dvd: 63, dvr: 3 }, { dvd: 55, dvr: 5 }, { dvd: 96, dvr: 3 },
+          { dvd: 88, dvr: 4 }, { dvd: 82, dvr: 2 }, { dvd: 66, dvr: 2 },
+          { dvd: 86, dvr: 2 }, { dvd: 99, dvr: 3 }, { dvd: 44, dvr: 4 }
         ];
         const list = [{ dvd: 46, dvr: 2, isRei: true }];
+        const filteredCand = cand.filter(c => !(c.dvd === list[0].dvd && c.dvr === list[0].dvr));
         for (let i = 1; i <= 3; i++) {
-          list.push({ ...cand[(s + i) % cand.length], isRei: false });
+          list.push({ ...filteredCand[(s * 2 + i) % filteredCand.length], isRei: false });
         }
-        const divCurveSvg = '<svg class="div-curve-svg" viewBox="0 0 20 40"><path d="M 0 1 C 4.5 10, 3.5 28, -2 38" fill="none" stroke="#18181b" stroke-width="2" stroke-linecap="round"/></svg>';
         const itemsHtml = list.map((it, idx) => {
-          const dT = Math.floor(it.dvd / 10), dO = it.dvd % 10;
-          const qT = Math.floor(dT / it.dvr), qO = Math.floor(dO / it.dvr);
-          const p1 = qT * it.dvr, p2 = qO * it.dvr;
-          const traceTens = it.isRei || level === 'step1';
-          const traceOnes = it.isRei;
           const showSteps = it.isRei || level !== 'step3';
           return `
             <div class="problem-item" style="border:1px solid #e4e4e7; border-radius:6px; padding:10px 14px;">
               <div class="p-num">${it.isRei ? '<span class="rei-badge">れい</span>' : `(${idx})`}</div>
               <div style="display:flex; align-items:center; gap:14px;">
-                <table class="mul2d-table" style="font-size:1.35rem;">
-                  <tr><td class="blank"></td><td>${cellVal(qT, traceTens)}</td><td>${cellVal(qO, traceOnes)}</td></tr>
-                  <tr>
-                    <td class="op" style="padding-right:6px;">${it.dvr}</td>
-                    <td class="div-sign" style="border-top:2px solid #18181b;">${divCurveSvg}${dT}</td>
-                    <td style="border-top:2px solid #18181b;">${dO}</td>
-                  </tr>
-                  <tr class="line-sub"><td class="blank"></td><td>${cellVal(p1, traceTens)}</td><td class="blank" style="font-size:0.9rem; color:#71717a;">${showSteps ? '↓' : ''}</td></tr>
-                  <tr><td class="blank"></td><td class="blank"></td><td>${dO}</td></tr>
-                  <tr class="line-sub"><td class="blank"></td><td class="blank"></td><td>${cellVal(p2, traceOnes)}</td></tr>
-                  <tr><td class="blank"></td><td class="blank"></td><td>0</td></tr>
-                </table>
+                ${renderDivHissanTable(it.dvd, it.dvr, { isRei: it.isRei, level, showSteps })}
                 ${showSteps ? `
                   <div style="font-size:0.78rem; color:#52525b; font-weight:700; line-height:1.6;">
                     ① たてる<br/>② かける<br/>③ ひく<br/>④ おろす
@@ -5810,42 +5950,30 @@
         return wrapSheet(title, pageLabel, 'problems-grid', itemsHtml);
       }
 
-      // 【4年④】わり算の 筆算②（2けた÷2けた・見当をつける）
-      if (unit === 'g4_div_2d') {
-        const title = 'わり算の 筆算②（2けた÷2けた・10のまとまりで 見当をつける）';
+      // 【4年③-2】わり算の 筆算②（2けた÷1けた・十の位にあまる／あまりあり）
+      if (unit === 'g4_div_1d_rem') {
+        const title = 'わり算の 筆算②（2けた÷1けた・十の位にあまる／あまりあり）';
         const cand = [
-          { dvd: 63, dvr: 21, q: 3 }, { dvd: 84, dvr: 42, q: 2 },
-          { dvd: 96, dvr: 32, q: 3 }, { dvd: 88, dvr: 22, q: 4 },
-          { dvd: 68, dvr: 34, q: 2 }, { dvd: 93, dvr: 31, q: 3 }, { dvd: 44, dvr: 11, q: 4 }
+          { dvd: 72, dvr: 3 }, { dvd: 52, dvr: 4 }, { dvd: 96, dvr: 4 },
+          { dvd: 75, dvr: 3 }, { dvd: 85, dvr: 3 }, { dvd: 95, dvr: 4 },
+          { dvd: 77, dvr: 6 }, { dvd: 83, dvr: 5 }, { dvd: 91, dvr: 7 },
+          { dvd: 89, dvr: 6 }, { dvd: 67, dvr: 4 }, { dvd: 98, dvr: 7 }
         ];
-        const list = [{ dvd: 84, dvr: 21, q: 4, isRei: true }];
+        const list = [{ dvd: 74, dvr: 3, isRei: true }];
+        const filteredCand = cand.filter(c => !(c.dvd === list[0].dvd && c.dvr === list[0].dvr));
         for (let i = 1; i <= 3; i++) {
-          list.push({ ...cand[(s + i) % cand.length], isRei: false });
+          list.push({ ...filteredCand[(s * 2 + i) % filteredCand.length], isRei: false });
         }
-        const divCurveSvg = '<svg class="div-curve-svg" viewBox="0 0 20 40"><path d="M 0 1 C 4.5 10, 3.5 28, -2 38" fill="none" stroke="#18181b" stroke-width="2" stroke-linecap="round"/></svg>';
         const itemsHtml = list.map((it, idx) => {
-          const dvdT = Math.floor(it.dvd / 10), dvdO = it.dvd % 10;
-          const dvrT = Math.floor(it.dvr / 10);
-          const traceSub = it.isRei || level === 'step1';
-          const traceAns = it.isRei;
-          const showEst = it.isRei || level !== 'step3';
+          const showSteps = it.isRei || level !== 'step3';
           return `
             <div class="problem-item" style="border:1px solid #e4e4e7; border-radius:6px; padding:10px 14px;">
               <div class="p-num">${it.isRei ? '<span class="rei-badge">れい</span>' : `(${idx})`}</div>
               <div style="display:flex; align-items:center; gap:14px;">
-                <table class="mul2d-table" style="font-size:1.35rem;">
-                  <tr><td class="blank"></td><td class="blank"></td><td>${cellVal(it.q, traceAns)}</td></tr>
-                  <tr>
-                    <td class="op" style="width:38px; padding-right:6px;">${it.dvr}</td>
-                    <td class="div-sign" style="border-top:2px solid #18181b;">${divCurveSvg}${dvdT}</td>
-                    <td style="border-top:2px solid #18181b;">${dvdO}</td>
-                  </tr>
-                  <tr class="line-sub"><td class="blank"></td><td>${cellVal(dvdT, traceSub)}</td><td>${cellVal(dvdO, traceSub)}</td></tr>
-                  <tr><td class="blank"></td><td class="blank"></td><td>0</td></tr>
-                </table>
-                ${showEst ? `
-                  <div style="font-size:0.8rem; color:#52525b; font-weight:700; line-height:1.5;">
-                    見当：<br/>${dvdT * 10} ÷ ${dvrT * 10} ＝ <span class="box sm" style="height:24px; min-width:30px; font-size:0.86rem;">${cellVal(it.q, it.isRei)}</span>
+                ${renderDivHissanTable(it.dvd, it.dvr, { isRei: it.isRei, level, showSteps })}
+                ${showSteps ? `
+                  <div style="font-size:0.78rem; color:#52525b; font-weight:700; line-height:1.6;">
+                    ① たてる<br/>② かける<br/>③ ひく<br/>④ おろす
                   </div>
                 ` : ''}
               </div>
@@ -5853,6 +5981,205 @@
           `;
         }).join('');
         return wrapSheet(title, pageLabel, 'problems-grid', itemsHtml);
+      }
+
+      // 【4年③-3】わり算の 筆算③（3けた÷1けた・商が2けた・3けた・0がたつ）
+      if (unit === 'g4_div_3d1d') {
+        const title = 'わり算の 筆算③（3けた÷1けた・商が2けた・3けた・0がたつ）';
+        const cand = [
+          { dvd: 648, dvr: 2 }, { dvd: 256, dvr: 4 }, { dvd: 618, dvr: 3 },
+          { dvd: 856, dvr: 4 }, { dvd: 345, dvr: 6 }, { dvd: 842, dvr: 4 },
+          { dvd: 735, dvr: 3 }, { dvd: 192, dvr: 3 }, { dvd: 623, dvr: 3 },
+          { dvd: 947, dvr: 4 }, { dvd: 259, dvr: 4 }, { dvd: 816, dvr: 4 }
+        ];
+        const list = [{ dvd: 745, dvr: 3, isRei: true }];
+        const filteredCand = cand.filter(c => !(c.dvd === list[0].dvd && c.dvr === list[0].dvr));
+        for (let i = 1; i <= 3; i++) {
+          list.push({ ...filteredCand[(s * 2 + i) % filteredCand.length], isRei: false });
+        }
+        const itemsHtml = list.map((it, idx) => {
+          const showSteps = it.isRei || level !== 'step3';
+          return `
+            <div class="problem-item" style="border:1px solid #e4e4e7; border-radius:6px; padding:8px 12px;">
+              <div class="p-num">${it.isRei ? '<span class="rei-badge">れい</span>' : `(${idx})`}</div>
+              <div style="display:flex; align-items:center; gap:12px;">
+                ${renderDivHissanTable(it.dvd, it.dvr, { isRei: it.isRei, level, showSteps, compact: true })}
+                ${showSteps ? `
+                  <div style="font-size:0.74rem; color:#52525b; font-weight:700; line-height:1.55;">
+                    百の位から<br/>たつかみる
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+        return wrapSheet(title, pageLabel, 'problems-grid', itemsHtml);
+      }
+
+      // 【4年④】わり算の 筆算④（2けた÷2けた・見当をつける）
+      if (unit === 'g4_div_2d') {
+        const title = 'わり算の 筆算④（2けた÷2けた・10のまとまりで 見当をつける）';
+        const cand = [
+          { dvd: 63, dvr: 21 }, { dvd: 84, dvr: 42 }, { dvd: 96, dvr: 32 },
+          { dvd: 88, dvr: 22 }, { dvd: 68, dvr: 34 }, { dvd: 93, dvr: 31 },
+          { dvd: 44, dvr: 11 }, { dvd: 66, dvr: 33 }, { dvd: 82, dvr: 41 },
+          { dvd: 48, dvr: 24 }
+        ];
+        const list = [{ dvd: 84, dvr: 21, isRei: true }];
+        const filteredCand = cand.filter(c => !(c.dvd === list[0].dvd && c.dvr === list[0].dvr));
+        for (let i = 1; i <= 3; i++) {
+          list.push({ ...filteredCand[(s * 2 + i) % filteredCand.length], isRei: false });
+        }
+        const itemsHtml = list.map((it, idx) => {
+          const dvdT = Math.floor(it.dvd / 10);
+          const dvrT = Math.floor(it.dvr / 10);
+          const q = Math.floor(it.dvd / it.dvr);
+          const showEst = it.isRei || level !== 'step3';
+          return `
+            <div class="problem-item" style="border:1px solid #e4e4e7; border-radius:6px; padding:10px 14px;">
+              <div class="p-num">${it.isRei ? '<span class="rei-badge">れい</span>' : `(${idx})`}</div>
+              <div style="display:flex; align-items:center; gap:14px;">
+                ${renderDivHissanTable(it.dvd, it.dvr, { isRei: it.isRei, level, showSteps: showEst, traceMode: 'firstProdOnly' })}
+                ${showEst ? `
+                  <div style="font-size:0.8rem; color:#52525b; font-weight:700; line-height:1.5;">
+                    見当：<br/>${dvdT * 10} ÷ ${dvrT * 10} ＝ <span class="box sm" style="height:24px; min-width:30px; font-size:0.86rem;">${cellVal(q, it.isRei)}</span>
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+        return wrapSheet(title, pageLabel, 'problems-grid', itemsHtml);
+      }
+
+      // 【4年④-2】わり算の 筆算⑤（2けた÷2けた・仮商の修正とあまり）
+      if (unit === 'g4_div_2d_adj') {
+        const title = 'わり算の 筆算⑤（2けた÷2けた・仮商の 修正とあまり）';
+        const cand = [
+          { dvd: 92, dvr: 24, hint: '20とみて 4 → 大きすぎ' },
+          { dvd: 87, dvr: 29, hint: '30とみて 2 → 小さすぎ' },
+          { dvd: 84, dvr: 28, hint: '20とみて 4 → 大きすぎ' },
+          { dvd: 96, dvr: 19, hint: '20とみて 4 → 小さすぎ' },
+          { dvd: 83, dvr: 24, hint: '20とみて 4 → 大きすぎ' },
+          { dvd: 85, dvr: 28, hint: '30とみて 2 → 小さすぎ' },
+          { dvd: 91, dvr: 23, hint: '20とみて 4 → 大きすぎ' },
+          { dvd: 76, dvr: 19, hint: '20とみて 3 → 小さすぎ' },
+          { dvd: 94, dvr: 24, hint: '20とみて 4 → 大きすぎ' },
+          { dvd: 88, dvr: 29, hint: '30とみて 2 → 小さすぎ' },
+          { dvd: 64, dvr: 16, hint: '10とみて 6 → 大きすぎ' },
+          { dvd: 78, dvr: 19, hint: '20とみて 3 → 小さすぎ' }
+        ];
+        const list = [{ dvd: 81, dvr: 27, hint: '20とみて 4 → 大きすぎ', isRei: true }];
+        const filteredCand = cand.filter(c => !(c.dvd === list[0].dvd && c.dvr === list[0].dvr));
+        for (let i = 1; i <= 3; i++) {
+          list.push({ ...filteredCand[(s * 2 + i) % filteredCand.length], isRei: false });
+        }
+        const itemsHtml = list.map((it, idx) => {
+          const showEst = it.isRei || level !== 'step3';
+          return `
+            <div class="problem-item" style="border:1px solid #e4e4e7; border-radius:6px; padding:10px 14px;">
+              <div class="p-num">${it.isRei ? '<span class="rei-badge">れい</span>' : `(${idx})`}</div>
+              <div style="display:flex; align-items:center; gap:12px;">
+                ${renderDivHissanTable(it.dvd, it.dvr, { isRei: it.isRei, level, showSteps: showEst, traceMode: 'firstProdOnly' })}
+                ${showEst ? `
+                  <div style="font-size:0.76rem; color:#52525b; font-weight:700; line-height:1.5;">
+                    見当：<br/>${it.hint}<br/>→ 1つ直す
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+        return wrapSheet(title, pageLabel, 'problems-grid', itemsHtml);
+      }
+
+      // 【4年④-3】わり算の 筆算⑥（3けた÷2けた・商が1けた・2けた・0がたつ）
+      if (unit === 'g4_div_3d2d') {
+        const title = 'わり算の 筆算⑥（3けた÷2けた・商が1けた・2けた・0がたつ）';
+        const cand = [
+          { dvd: 162, dvr: 27 }, { dvd: 896, dvr: 28 }, { dvd: 854, dvr: 42 },
+          { dvd: 218, dvr: 36 }, { dvd: 651, dvr: 21 }, { dvd: 918, dvr: 30 },
+          { dvd: 245, dvr: 35 }, { dvd: 758, dvr: 24 }, { dvd: 645, dvr: 32 },
+          { dvd: 173, dvr: 24 }, { dvd: 598, dvr: 23 }, { dvd: 820, dvr: 41 }
+        ];
+        const list = [{ dvd: 736, dvr: 32, isRei: true }];
+        const filteredCand = cand.filter(c => !(c.dvd === list[0].dvd && c.dvr === list[0].dvr));
+        for (let i = 1; i <= 3; i++) {
+          list.push({ ...filteredCand[(s * 2 + i) % filteredCand.length], isRei: false });
+        }
+        const itemsHtml = list.map((it, idx) => {
+          const showSteps = it.isRei || level !== 'step3';
+          const is1DigitQ = Math.floor(it.dvd / it.dvr) < 10;
+          return `
+            <div class="problem-item" style="border:1px solid #e4e4e7; border-radius:6px; padding:8px 12px;">
+              <div class="p-num">${it.isRei ? '<span class="rei-badge">れい</span>' : `(${idx})`}</div>
+              <div style="display:flex; align-items:center; gap:10px;">
+                ${renderDivHissanTable(it.dvd, it.dvr, {
+                  isRei: it.isRei,
+                  level,
+                  showSteps,
+                  compact: true,
+                  traceMode: is1DigitQ ? 'firstProdOnly' : 'firstStep'
+                })}
+                ${showSteps ? `
+                  <div style="font-size:0.73rem; color:#52525b; font-weight:700; line-height:1.5;">
+                    上から2けたで<br/>わられるかみる
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+        return wrapSheet(title, pageLabel, 'problems-grid', itemsHtml);
+      }
+
+      // 【4年④-4】わり算の せいしつ（0をけして 計算・あまりの 0に注意）
+      if (unit === 'g4_div_prop') {
+        const title = 'わり算の せいしつ（0をけして 計算・あまりの 0に注意）';
+        const cand = [
+          { dvd: 600, dvr: 200, q: 3, rem: 0, zeros: 2 },
+          { dvd: 1700, dvr: 500, q: 3, rem: 200, zeros: 2 },
+          { dvd: 1200, dvr: 300, q: 4, rem: 0, zeros: 2 },
+          { dvd: 2300, dvr: 600, q: 3, rem: 500, zeros: 2 },
+          { dvd: 4800, dvr: 600, q: 8, rem: 0, zeros: 2 },
+          { dvd: 1900, dvr: 300, q: 6, rem: 100, zeros: 2 },
+          { dvd: 3500, dvr: 500, q: 7, rem: 0, zeros: 2 },
+          { dvd: 2500, dvr: 700, q: 3, rem: 400, zeros: 2 },
+          { dvd: 2400, dvr: 400, q: 6, rem: 0, zeros: 2 },
+          { dvd: 1100, dvr: 200, q: 5, rem: 100, zeros: 2 },
+          { dvd: 5600, dvr: 800, q: 7, rem: 0, zeros: 2 },
+          { dvd: 2900, dvr: 400, q: 7, rem: 100, zeros: 2 }
+        ];
+        const list = [{ dvd: 1400, dvr: 400, q: 3, rem: 200, zeros: 2, isRei: true }];
+        const filteredCand = cand.filter(c => !(c.dvd === list[0].dvd && c.dvr === list[0].dvr));
+        for (let i = 1; i <= 3; i++) {
+          list.push({ ...filteredCand[(s * 2 + i) % filteredCand.length], isRei: false });
+        }
+        const itemsHtml = list.map((it, idx) => {
+          const showGuide = it.isRei || level !== 'step3';
+          const traceGuide = it.isRei || level === 'step1';
+          const dA = Math.round(it.dvd / Math.pow(10, it.zeros));
+          const dB = Math.round(it.dvr / Math.pow(10, it.zeros));
+          return `
+            <div class="problem-item" style="border:1px solid #e4e4e7; border-radius:6px; padding:12px 16px;">
+              <div class="p-num">${it.isRei ? '<span class="rei-badge">れい</span>' : `(${idx})`}</div>
+              <div style="display:flex; align-items:center; justify-content:space-between; width:100%; flex-wrap:wrap; gap:12px;">
+                <div class="eq-row" style="font-size:1.3rem;">
+                  <span>${it.dvd}</span><span>÷</span><span>${it.dvr}</span><span>＝</span>
+                  <span class="box sm">${cellVal(it.q, it.isRei)}</span>
+                  ${it.rem > 0 ? `<span style="font-size:1.05rem;">あまり</span><span class="box">${cellVal(it.rem, it.isRei)}</span>` : ''}
+                </div>
+                ${showGuide ? `
+                  <div style="font-size:0.78rem; color:#52525b; background:#f4f4f5; padding:6px 10px; border-radius:6px; line-height:1.5;">
+                    <div>0を ${it.zeros}つずつ けすと：<span class="box xs">${cellVal(dA, traceGuide)}</span> ÷ <span class="box xs">${cellVal(dB, traceGuide)}</span></div>
+                    ${it.rem > 0 ? `<div style="font-size:0.72rem; color:#71717a;">※あまりには けした0を もどす</div>` : ''}
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+        return wrapSheet(title, pageLabel, 'problems-grid single-col', itemsHtml);
       }
 
       // 【4年⑤】計算の きまり（（　）や ×÷を さきに計算）
