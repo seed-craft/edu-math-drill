@@ -163,4 +163,3 @@ if __name__ == "__main__":
             if not conn.execute("UPDATE reports SET state='approved' WHERE id=? AND state='pending'",
                                 (args.number,)).rowcount:
                 raise SystemExit("No pending report with that ID")
-

@@ -64,4 +64,3 @@ def prepare(db, work, repo=ROOT, runner=subprocess.run):
 
 if __name__ == "__main__":
     prepare(database(sys.argv[1]),sys.argv[2])
-

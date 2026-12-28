@@ -84,6 +84,40 @@ with tempfile.TemporaryDirectory() as folder, sync_playwright() as p:
     assert page.evaluate("state.level==='step2' && state.unit==='clock_after_cross'")
     assert page.locator("link[rel=canonical]").get_attribute("href")==base+"sansu/?unit=clock_after_cross&step=step1"
     one_page()
+    # Build every lesson without replacing the currently displayed worksheet.
+    failures = page.evaluate("""() => {
+      const previous = {...state};
+      const errors = [];
+      for (const unit of CATALOG.flatMap(group => group.items)) {
+        for (let seed = 1; seed <= 5; seed++) {
+          state.unit = unit.id;
+          state.baseSeed = seed;
+          const seen = new Set();
+          for (const step of ["step1", "step2", "step3"]) {
+            const fail = reason => errors.push([unit.id, seed, step, reason]);
+            state.showAnswers = false;
+            const html = buildSingleSheetHTML(unit.id, step, 0, 1);
+            if (seen.has(html)) fail("same step");
+            seen.add(html);
+            const container = document.createElement("div");
+            container.innerHTML = html;
+            const items = [...container.querySelectorAll(".problem-item")].filter(el => !el.querySelector(".rei-badge"));
+            if (!items.length) fail("empty");
+            if (items.some(el => el.querySelector(".trace")) !== (step === "step1")) fail("trace");
+            if (step === "step1" && !items.some(el =>
+                el.querySelector(".box:empty, td:empty, .blank, input, .cell:empty"))) fail("no blank");
+            if (step === "step3" && items.some(el => el.textContent.includes("↓"))) fail("arrow");
+            if (new Set(items.map(itemKey)).size !== items.length) fail("duplicate");
+            state.showAnswers = true;
+            const answer = buildSingleSheetHTML(unit.id, step, 0, 1);
+            if (/NaN|undefined/.test(answer) || !answer.includes("ans-red")) fail("answers");
+          }
+        }
+      }
+      Object.assign(state, previous);
+      return errors;
+    }""")
+    assert not failures, failures
     page.click('button[onclick="shuffle()"]')
     page.select_option("#answerMode","both")
     page.reload()
@@ -135,4 +169,3 @@ with tempfile.TemporaryDirectory() as folder, sync_playwright() as p:
     thread.join()
     browser.close()
     print("OK: navigation, settings, A4, private test submissions and approval gate")
-
