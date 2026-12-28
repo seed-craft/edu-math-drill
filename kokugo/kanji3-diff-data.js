@@ -240,8 +240,8 @@ const KANJI_DIFF_UNITS_G3 = [
       },
       {
         ans: "央", pair: ["央", "史"],
-        sentPre: "円の まん", sentPost: "に 立つ。", yomi: "なか",
-        point: "ど真ん中・中央＝「大」の真ん中に枠がある「央」", full: "円の まんなかに 立つ。"
+        sentPre: "円の 中", sentPost: "に 立つ。", yomi: "おう",
+        point: "ど真ん中・中央＝「大」の真ん中に枠がある「央」", full: "円の 中央に 立つ。"
       }
     ]
   },

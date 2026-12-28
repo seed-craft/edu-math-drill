@@ -205,6 +205,7 @@
     <div class="brand-box">
       <div class="subject-switch">
         <a href="../">← トップ</a>
+        <a href="./">国語一覧</a>
         <a href="kanji-yomi.html">国語（読み）</a>
         <a href="kanji-kaki.html">国語（単語）</a>
         <a href="kanji-bun.html">国語（短文）</a>
@@ -270,6 +271,7 @@
   <script src="kanji1-diff-data.js"></script>
   <script src="kanji2-diff-data.js"></script>
   <script src="kanji3-diff-data.js"></script>
+  <script src="../shared/worksheet-url.js"></script>
   <script>
     const ALL_DIFF_UNITS = [...KANJI_DIFF_UNITS_G1, ...KANJI_DIFF_UNITS_G2, ...KANJI_DIFF_UNITS_G3];
 
@@ -318,7 +320,9 @@
         const numLabel = isRei ? `<span class="rei-badge">れい</span>` : `(${idx})`;
         // 選択肢の表示順（シャッフル設定）
         let choices = [...item.pair];
-        if (state.shuffleOrder && (idx % 2 === 1)) {
+        // 正解が毎回左に偏らないよう、通常4問を左右2問ずつにする。
+        const right = ((idx + Number(unit.no)) % 4 < 2) !== state.shuffleOrder;
+        if (!isRei && (choices[1] === item.ans) !== right) {
           choices.reverse();
         }
 
@@ -417,6 +421,7 @@
 
     /* 全体再描画 */
     function render() {
+      syncWorksheet();
       const u = getUnit(state.unit);
       const container = document.getElementById("sheetsContainer");
       document.getElementById("currentUnitName").textContent = `にたかんじ えらび ${u.no}：${u.title}`;
@@ -520,12 +525,7 @@
     function openDrawer() { document.body.classList.add("drawer-open"); }
     function closeDrawer() { document.body.classList.remove("drawer-open"); }
 
-    function copyUnitLink() {
-      const url = `${location.origin}${location.pathname}?u=${state.unit}&l=${state.level}`;
-      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(
-        () => showToast("単元のURLをコピーしました"),
-        () => showToast("コピーできませんでした。アドレス欄のURLを長押ししてコピーしてください"));
-    }
+
 
     function showToast(msg) {
       const t = document.getElementById("toastBox");
@@ -547,15 +547,13 @@
 
     // 初期化
     window.addEventListener("DOMContentLoaded", () => {
-      const params = new URLSearchParams(location.search);
-      if (params.get("u")) state.unit = params.get("u");
-      if (params.get("l")) state.level = params.get("l");
-
+      restoreWorksheet();
       buildUnitList();
       setStep(state.level);
     });
   </script>
   <script src="mobile-fit.js"></script>
   <script src="../shared/big-mode.js"></script>
+  <script src="../shared/report.js"></script>
 </body>
 </html>

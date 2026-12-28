@@ -1,14 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://edu-drill.com/</loc></url>
+  <url><loc>https://edu-drill.com/units/</loc></url>
   <url><loc>https://edu-drill.com/sansu/</loc></url>
   <url><loc>https://edu-drill.com/kokugo/</loc></url>
-  <url><loc>https://edu-drill.com/kokugo/kanji-bun.html</loc></url>
-  <url><loc>https://edu-drill.com/kokugo/kanji-diff.html</loc></url>
-  <url><loc>https://edu-drill.com/kokugo/kanji-kaki.html</loc></url>
-  <url><loc>https://edu-drill.com/kokugo/kanji-okurigana.html</loc></url>
-  <url><loc>https://edu-drill.com/kokugo/kanji-puzzle.html</loc></url>
-  <url><loc>https://edu-drill.com/kokugo/kanji-yomi.html</loc></url>
+  <url><loc>https://edu-drill.com/seikatsu/</loc></url>
+  <url><loc>https://edu-drill.com/sansu/story.html</loc></url>
+  <url><loc>https://edu-drill.com/kokugo/particle.html</loc></url>
+  <url><loc>https://edu-drill.com/seikatsu/budget.html</loc></url>
   <url><loc>https://edu-drill.com/sansu/?unit=g1_num_10&amp;step=step1</loc></url>
   <url><loc>https://edu-drill.com/sansu/?unit=g1_order&amp;step=step1</loc></url>
   <url><loc>https://edu-drill.com/sansu/?unit=g1_add_10&amp;step=step1</loc></url>
@@ -25,6 +24,7 @@
   <url><loc>https://edu-drill.com/sansu/?unit=clock_diff_from_hour&amp;step=step1</loc></url>
   <url><loc>https://edu-drill.com/sansu/?unit=clock_diff_cross&amp;step=step1</loc></url>
   <url><loc>https://edu-drill.com/sansu/?unit=clock_after&amp;step=step1</loc></url>
+  <url><loc>https://edu-drill.com/sansu/?unit=clock_after_cross&amp;step=step1</loc></url>
   <url><loc>https://edu-drill.com/sansu/?unit=clock_before&amp;step=step1</loc></url>
   <url><loc>https://edu-drill.com/sansu/?unit=clock_unit_conv&amp;step=step1</loc></url>
   <url><loc>https://edu-drill.com/sansu/?unit=hissan_add&amp;step=step1</loc></url>
@@ -147,7 +147,12 @@
   <url><loc>https://edu-drill.com/sansu/?unit=g6_data_represent&amp;step=step1</loc></url>
   <url><loc>https://edu-drill.com/sansu/?unit=g6_data_histogram&amp;step=step1</loc></url>
   <url><loc>https://edu-drill.com/sansu/?unit=g6_comb_perm&amp;step=step1</loc></url>
-  <url><loc>https://edu-drill.com/seikatsu/</loc></url>
+  <url><loc>https://edu-drill.com/kokugo/kanji-yomi.html</loc></url>
+  <url><loc>https://edu-drill.com/kokugo/kanji-kaki.html</loc></url>
+  <url><loc>https://edu-drill.com/kokugo/kanji-bun.html</loc></url>
+  <url><loc>https://edu-drill.com/kokugo/kanji-diff.html</loc></url>
+  <url><loc>https://edu-drill.com/kokugo/kanji-puzzle.html</loc></url>
+  <url><loc>https://edu-drill.com/kokugo/kanji-okurigana.html</loc></url>
   <url><loc>https://edu-drill.com/seikatsu/?u=okane-1&amp;s=step1</loc></url>
   <url><loc>https://edu-drill.com/seikatsu/?u=okane-2&amp;s=step1</loc></url>
   <url><loc>https://edu-drill.com/seikatsu/?u=okane-3&amp;s=step1</loc></url>

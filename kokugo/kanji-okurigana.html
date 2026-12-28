@@ -194,6 +194,7 @@
     <div class="brand-box">
       <div class="subject-switch">
         <a href="../">← トップ</a>
+        <a href="./">国語一覧</a>
         <a href="kanji-yomi.html">国語（読み）</a>
         <a href="kanji-kaki.html">国語（単語）</a>
         <a href="kanji-bun.html">国語（短文）</a>
@@ -236,6 +237,7 @@
   <div id="toastBox" style="display:none;position:fixed;bottom:24px;right:24px;background:#18181b;color:#fff;padding:10px 18px;border-radius:8px;font-size:0.85rem;font-weight:700;z-index:99;box-shadow:0 4px 12px rgba(0,0,0,0.15);"></div>
 
   <script src="kanji-okurigana-data.js"></script>
+  <script src="../shared/worksheet-url.js"></script>
   <script>
     const state = {
       unit: "ok3-01",
@@ -262,6 +264,7 @@
     }
 
     function render() {
+      syncWorksheet();
       const u = getUnit(state.unit);
       const container = document.getElementById("sheetContainer");
       const isTrace = (state.step === "step1");
@@ -390,12 +393,7 @@
     function openDrawer() { document.body.classList.add("drawer-open"); }
     function closeDrawer() { document.body.classList.remove("drawer-open"); }
 
-    function copyUnitLink() {
-      const url = `${location.origin}${location.pathname}?u=${state.unit}&s=${state.step}`;
-      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(
-        () => showToast("単元のURLをコピーしました"),
-        () => showToast("コピーできませんでした。アドレス欄のURLを長押ししてコピーしてください"));
-    }
+
 
     function showToast(msg) {
       const t = document.getElementById("toastBox");
@@ -404,15 +402,13 @@
     }
 
     window.addEventListener("DOMContentLoaded", () => {
-      const params = new URLSearchParams(location.search);
-      if (params.get("u")) state.unit = params.get("u");
-      if (params.get("s")) state.step = params.get("s");
-
+      restoreWorksheet();
       buildUnitList();
       setStep(state.step);
     });
   </script>
   <script src="mobile-fit.js"></script>
   <script src="../shared/big-mode.js"></script>
+  <script src="../shared/report.js"></script>
 </body>
 </html>

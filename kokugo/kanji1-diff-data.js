@@ -121,8 +121,8 @@ const KANJI_DIFF_UNITS_G1 = [
       },
       {
         ans: "林", pair: ["林", "森"],
-        sentPre: "木が ２本ならぶ こば", sentPost: "。", yomi: "やし",
-        point: "木が ２つで「林（はやし）」", full: "木が ２本ならぶ こばやし。"
+        sentPre: "木が あつまった ", sentPost: "を あるく。", yomi: "はやし",
+        point: "木が ２つで「林（はやし）」", full: "木が あつまった 林を あるく。"
       },
       {
         ans: "森", pair: ["森", "林"],

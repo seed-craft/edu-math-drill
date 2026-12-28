@@ -82,7 +82,7 @@
     let n = 0;
     [...rows.children].forEach((r) => {
       if (isRei(r) || isHeadingRow(r)) return;
-      const el = [...r.querySelectorAll(".no, .q-num, .q-no, .p-num")].find((e) => NUM_RE.test(e.textContent));
+      const el = [...r.querySelectorAll(".no, .q-num, .q-no, .p-num, .item-num")].find((e) => NUM_RE.test(e.textContent));
       if (!el) return;
       n++;
       el.textContent = el.textContent.replace(NUM_RE, (m, a, d, b) => `${a}${n}${b}`);
@@ -157,6 +157,7 @@
     requestAnimationFrame(run);
   }
 
+  window.addEventListener("beforeprint", run);
   function start() {
     addButton();
     run();

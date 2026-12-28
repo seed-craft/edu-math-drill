@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ja"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>学年・ねらいから探す｜算数・国語・くらしの無料教材｜すっきりプリント</title>
+  <meta name="description" content="小1〜小6の算数、漢字、助詞、お金とカレンダーのプリントを単元・学習時間・ヒントの量で選べます。">
+  <link rel="canonical" href="https://edu-drill.com/units/">
+  <link rel="stylesheet" href="../shared/practice.css">
+  <style>
+    ul{padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(20em,100%),1fr));gap:10px}
+    li a{display:block;background:white;border-radius:10px;padding:14px;height:100%;text-decoration:none}
+    li a:hover{text-decoration:underline} small{display:block;color:#57534e}
+    label{display:inline-block;margin:0 8px 8px 0}input,select{max-width:100%;padding:8px;font:inherit}
+  </style>
+</head><body><header>
+  <a href="../">← すっきりプリント</a>
+  <h1>授業に合うプリントを探す</h1>
+  <p>最初の3つは5分の練習用。時間は目安です。算数は学年、国語は学習内容で探せます。</p>
+  <label>教科・学年・ねらい<br><input id="term" type="search" placeholder="例　2年 とけい"></label>
+  <label>時間<br><select id="time"><option value="">すべて</option><option value="5">5分</option><option value="10">10分</option></select></label>
+  <label>ヒントの量<br><select id="step"><option value="step1">1 なぞり・例</option><option value="step2">2 補助つき</option><option value="step3">3 ひとりで</option></select></label>
+  <p role="status"></p>
+  <ul>
+    <li data-time="5"><a href="../sansu/story.html"><small>算数　約5分</small>たす？　ひく？　文章題で数が増えるか減るかを読み取り、式を選ぶ</a></li>
+    <li data-time="5"><a href="../kokugo/particle.html"><small>国語　約5分</small>は・を・へ　話題・動作の対象・行き先に合う助詞を書く</a></li>
+    <li data-time="5"><a href="../seikatsu/budget.html"><small>くらし　約5分</small>あと いくら？　買い物で足りない金額を求める</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g1_num_10&amp;step=step1"><small>算数 1年　約10分</small>10までの かず・いくつと いくつ（10の 合成・分解）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g1_order&amp;step=step1"><small>算数 1年　約10分</small>なんばんめ（まえから ○ばんめ・○にん）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g1_add_10&amp;step=step1"><small>算数 1年　約10分</small>あわせて いくつ・ふえると いくつ（10までの たしざん）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g1_sub_10&amp;step=step1"><small>算数 1年　約10分</small>のこりは いくつ・ちがいは いくつ（10までの ひきざん）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g1_num_20_100&amp;step=step1"><small>算数 1年　約10分</small>20より おおきい かず（10の まとまりと ばら）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g1_add_carry&amp;step=step1"><small>算数 1年　約10分</small>くりあがりの ある たしざん（さくらんぼ 10をつくる）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g1_sub_borrow&amp;step=step1"><small>算数 1年　約10分</small>くりさがりの ある ひきざん（10から ひく）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g1_3nums&amp;step=step1"><small>算数 1年　約10分</small>3つの かずの けいさん（じゅんばんに けいさん）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g1_compare_shape&amp;step=step1"><small>算数 1年　約10分</small>おおきさくらべ・かたちあそび（ながさ・かさ・かたち）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=clock_read_basic&amp;step=step1"><small>算数 1年　約10分</small>とけいを よもう①（ちょうど・30ぷん）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=clock_read_5min&amp;step=step1"><small>算数 1年　約10分</small>とけいを よもう②（5ふん・1ぷんきざみ）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=clock_diff_same&amp;step=step1"><small>算数 2年　約10分</small>なんじなんぷん・あと なんぷんかん①（同じ時）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=clock_diff_to_hour&amp;step=step1"><small>算数 2年　約10分</small>なんじなんぷん・あと なんぷんかん②（ちょうどまで）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=clock_diff_from_hour&amp;step=step1"><small>算数 2年　約10分</small>なんじなんぷん・あと なんぷんかん③（ちょうどから）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=clock_diff_cross&amp;step=step1"><small>算数 2年　約10分</small>なんじなんぷん・あと なんぷんかん④（00分をまたぐ）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=clock_after&amp;step=step1"><small>算数 2年　約10分</small>○ふんごの じこく（針をすすめる）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=clock_after_cross&amp;step=step1"><small>算数 2年　約10分</small>○ふんごの じこく②（時をまたぐ）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=clock_before&amp;step=step1"><small>算数 2年　約10分</small>○ふんまえの じこく（針をもどす）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=clock_unit_conv&amp;step=step1"><small>算数 2年　約10分</small>じかんの たんい（1時間＝60分・1日＝24時間）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=hissan_add&amp;step=step1"><small>算数 2年　約10分</small>2けた＋1けた（くり上がりなし・くらい揃え）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=hissan_add_2d_nocarry&amp;step=step1"><small>算数 2年　約10分</small>2けた＋2けた（くり上がりなし）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=hissan_add_carry10&amp;step=step1"><small>算数 2年　約10分</small>2けた＋2けた（くり上がり① 十のくらいへ）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=hissan_add_carry100&amp;step=step1"><small>算数 2年　約10分</small>2けた＋2けた（くり上がり② 百のくらいへ）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=hissan_add_carry_both&amp;step=step1"><small>算数 2年　約10分</small>2けた＋2けた（くり上がり③ 2かい くり上がる）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=sakuranbo_add&amp;step=step1"><small>算数 1年　約10分</small>2けた＋1けた（10のまとまりと バラ）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g3_hissan_add_3d&amp;step=step1"><small>算数 3年　約10分</small>3けた＋3けたの 筆算（くり上がりあり）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=hissan_sub_1d_noborrow&amp;step=step1"><small>算数 2年　約10分</small>2けた－1けた（くり下がりなし）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=hissan_sub_2d_noborrow&amp;step=step1"><small>算数 2年　約10分</small>2けた－2けた（くり下がりなし）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=hissan_sub_borrow1d&amp;step=step1"><small>算数 2年　約10分</small>2けた－1けた（くり下がり① 十からかりる）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=hissan_sub_borrow2d&amp;step=step1"><small>算数 2年　約10分</small>2けた－2けた（くり下がり② 十からかりる）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=hissan_sub_from100&amp;step=step1"><small>算数 2年　約10分</small>3けた－2けた（百のくらいから くり下がる）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=tape_add_sub&amp;step=step1"><small>算数 2年　約10分</small>テープず（ぜんぶの数・のこりの数）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g3_hissan_sub_3d&amp;step=step1"><small>算数 3年　約10分</small>3けた－3けたの 筆算（くり下がりあり）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=mul_meaning&amp;step=step1"><small>算数 2年　約10分</small>かけざんの いみ（1つぶん × いくつぶん）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=kuku_2_5&amp;step=step1"><small>算数 2年　約10分</small>九九①（2・3・4・5のだん）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=kuku_6_9&amp;step=step1"><small>算数 2年　約10分</small>九九②（6・7・8・9のだん）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=kuku_mix&amp;step=step1"><small>算数 2年　約10分</small>九九③（ぜんぶのだん まとめ・あなうめ）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g3_box_eq&amp;step=step1"><small>算数 3年　約10分</small>□を使った しき（ぎゃく算で □をもとめる）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=div_intro&amp;step=step1"><small>算数 3年　約10分</small>わり算の いみ①（等分除・おなじ数ずつわける）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=div_contain&amp;step=step1"><small>算数 3年　約10分</small>わり算の いみ②（包含除・○こずつわけると何人に）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=div_zero&amp;step=step1"><small>算数 3年　約10分</small>0の わり算（0や1の わり算）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=div_rem&amp;step=step1"><small>算数 3年　約10分</small>あまりのある わり算（九九とひき算の枠）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g4_div_1d&amp;step=step1"><small>算数 4年　約10分</small>わり算の 筆算①（2けた÷1けた・たてる→かける→ひく→おろす）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g4_div_1d_rem&amp;step=step1"><small>算数 4年　約10分</small>わり算の 筆算②（2けた÷1けた・十の位にあまる／あまりあり）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g4_div_3d1d&amp;step=step1"><small>算数 4年　約10分</small>わり算の 筆算③（3けた÷1けた・商が2けた・3けた・0がたつ）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g4_div_2d&amp;step=step1"><small>算数 4年　約10分</small>わり算の 筆算④（2けた÷2けた・見当をつける）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g4_div_2d_adj&amp;step=step1"><small>算数 4年　約10分</small>わり算の 筆算⑤（2けた÷2けた・仮商の修正とあまり）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g4_div_3d2d&amp;step=step1"><small>算数 4年　約10分</small>わり算の 筆算⑥（3けた÷2けた・商が1けた・2けた・0がたつ）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g4_div_prop&amp;step=step1"><small>算数 4年　約10分</small>わり算の せいしつ（0をけして 計算・あまりの 0に注意）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g4_calc_order&amp;step=step1"><small>算数 4年　約10分</small>計算の きまり（（　）や ×÷を さきに計算）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=mul_tens&amp;step=step1"><small>算数 3年　約10分</small>何十・何百のかけ算（0のつく かけ算）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=hissan_mul_2d1d_nocarry&amp;step=step1"><small>算数 3年　約10分</small>かけ算の筆算①（2けた×1けた くり上がりなし）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=hissan_mul_2d1d_carry&amp;step=step1"><small>算数 3年　約10分</small>かけ算の筆算②（2けた×1けた くり上がりあり）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=hissan_mul_3d1d&amp;step=step1"><small>算数 3年　約10分</small>かけ算の筆算③（3けた×1けた）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=hissan_mul_2d2d&amp;step=step1"><small>算数 3年　約10分</small>かけ算の筆算④（2けた×2けた 段ずれ位取り）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=num_1000_place&amp;step=step1"><small>算数 2年　約10分</small>1000までの 数①（百・十・一の くらい）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=num_1000_comp&amp;step=step1"><small>算数 2年　約10分</small>1000までの 数②（10や100のまとまり・大小）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=num_10000_place&amp;step=step1"><small>算数 2年　約10分</small>10000までの 数（千・百・十・一の くらい）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=num_man_place&amp;step=step1"><small>算数 3年　約10分</small>万の位と 位取り表（一、十、百、千、一万）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=num_man_calc&amp;step=step1"><small>算数 3年　約10分</small>数の しくみ（10倍・100倍・1/10の 数）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g4_big_num&amp;step=step1"><small>算数 4年　約10分</small>億と 兆の くらい（一億・一兆の 位取り表）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g4_approx_num&amp;step=step1"><small>算数 4年　約10分</small>がい数（四捨五入・以上・以下・未満）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=dec_intro&amp;step=step1"><small>算数 3年　約10分</small>小数の いみ（0.1の大きさ・ますと数直線）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=dec_calc_add&amp;step=step1"><small>算数 3年　約10分</small>小数の たし算（小数点をそろえる 筆算）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=dec_calc_sub&amp;step=step1"><small>算数 3年　約10分</small>小数の ひき算（小数点をそろえる 筆算）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g4_dec_mul_div&amp;step=step1"><small>算数 4年　約10分</small>小数の かけ算・わり算（0.01のしくみ・小数×÷整数）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=frac_basic&amp;step=step1"><small>算数 2年　約10分</small>ぶんすう（1/2・1/4・1/8 わけた大きさ）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=frac_rep&amp;step=step1"><small>算数 3年　約10分</small>分数の いみ（1/d がいくつ分か・テープ図）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=frac_calc_add&amp;step=step1"><small>算数 3年　約10分</small>分数の たし算（おなじ分母の たし算）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=frac_calc_sub&amp;step=step1"><small>算数 3年　約10分</small>分数の ひき算（おなじ分母の ひき算）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g4_frac_mixed&amp;step=step1"><small>算数 4年　約10分</small>真分数・仮分数・帯分数（大きさ比べ・帯分数へなおす）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=len_ruler&amp;step=step1"><small>算数 2年　約10分</small>ながさ①（ものさしを よもう cm・mm）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=len_conv_calc&amp;step=step1"><small>算数 2年　約10分</small>ながさ②（1cm＝10mm・ながさの けいさん）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=vol_measure&amp;step=step1"><small>算数 2年　約10分</small>かさ①（ますを よもう L・dL）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=vol_conv_calc&amp;step=step1"><small>算数 2年　約10分</small>かさ②（1L＝10dL・かさの けいさん）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=meas_weight&amp;step=step1"><small>算数 3年　約10分</small>重さ①（はかりの目盛りを よもう g・kg）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=meas_weight_calc&amp;step=step1"><small>算数 3年　約10分</small>重さ②（1kg＝1000g・重さの 計算）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=meas_km&amp;step=step1"><small>算数 3年　約10分</small>長い 長さ（道のりと きょり・1km＝1000m）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=meas_second&amp;step=step1"><small>算数 3年　約10分</small>短い 時間（秒・1分＝60秒）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g4_area&amp;step=step1"><small>算数 4年　約10分</small>面積（長方形・正方形の 面積 cm²・m²）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=shape_tri_quad&amp;step=step1"><small>算数 2年　約10分</small>さんかくけいと しかくけい（へん・ちょうてん）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=shape_rect_sq&amp;step=step1"><small>算数 2年　約10分</small>長方形と 正方形（むかいあう へんの ながさ）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=shape_box&amp;step=step1"><small>算数 2年　約10分</small>はこの かたち（めん・へん・ちょうてん）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=shape_iso_equi&amp;step=step1"><small>算数 3年　約10分</small>三角形（二等辺三角形と 正三角形）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=shape_circle&amp;step=step1"><small>算数 3年　約10分</small>円（中心・半径と 直径）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=shape_angle_intro&amp;step=step1"><small>算数 3年　約10分</small>角の 大きさ（直角と くらべよう）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g4_angle_protractor&amp;step=step1"><small>算数 4年　約10分</small>分度器と 角の 大きさ（目盛りを よもう・180°の角）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=angle_360&amp;step=step1"><small>算数 4年　約10分</small>180°より 大きい かくど（360°からひく）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g4_perp_para_quad&amp;step=step1"><small>算数 4年　約10分</small>垂直・平行と 四角形（台形・平行四辺形・ひし形）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g4_cuboid&amp;step=step1"><small>算数 4年　約10分</small>直方体と 立方体（見取図・展開図と 面・辺の 数）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=data_graph&amp;step=step1"><small>算数 2年　約10分</small>ひょうと グラフ（○のグラフを よもう）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=data_bar_graph&amp;step=step1"><small>算数 3年　約10分</small>ぼうグラフ（ぼうグラフを よもう）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=data_cross_table&amp;step=step1"><small>算数 3年　約10分</small>表の 整理（けがしらべ・二次元の 表）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g4_line_graph&amp;step=step1"><small>算数 4年　約10分</small>折れ線グラフと 変わり方（グラフの よみとり・ともなって変わる量）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g5_even_odd&amp;step=step1"><small>算数 5年　約10分</small>偶数と 奇数（2で われる数・なかまわけ）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g5_mult_common&amp;step=step1"><small>算数 5年　約10分</small>倍数と 公倍数（最小公倍数を みつけよう）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g5_div_common&amp;step=step1"><small>算数 5年　約10分</small>約数と 公約数（最大公約数を みつけよう）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g5_dec_mul&amp;step=step1"><small>算数 5年　約10分</small>小数の かけ算（小数×小数・筆算）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g5_dec_div&amp;step=step1"><small>算数 5年　約10分</small>小数の わり算（小数÷小数・小数点をうつす）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g5_dec_div_rem&amp;step=step1"><small>算数 5年　約10分</small>小数の わり算と 余り（商は一の位まで・余りの小数点）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g5_frac_equiv&amp;step=step1"><small>算数 5年　約10分</small>等しい 分数と 約分（同じ数で わる）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g5_frac_tsubun&amp;step=step1"><small>算数 5年　約10分</small>分数の 通分（分母を そろえよう）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g5_frac_add_diff&amp;step=step1"><small>算数 5年　約10分</small>異分母分数の たし算（通分して けい算）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g5_frac_sub_diff&amp;step=step1"><small>算数 5年　約10分</small>異分母分数の ひき算（通分して けい算）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g5_congruent&amp;step=step1"><small>算数 5年　約10分</small>合同な 図形（対応する 頂点と 辺）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g5_area_triangle&amp;step=step1"><small>算数 5年　約10分</small>三角形の 面積（底辺×高さ÷2）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g5_area_parallelogram&amp;step=step1"><small>算数 5年　約10分</small>平行四辺形の 面積（底辺×高さ）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g5_area_trapezoid&amp;step=step1"><small>算数 5年　約10分</small>台形と ひし形の 面積</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g5_circle_circum&amp;step=step1"><small>算数 5年　約10分</small>円周の 長さ（円周＝直径×3.14）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g5_regular_polygon&amp;step=step1"><small>算数 5年　約10分</small>正多角形と 中心の角（360°を等分）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g5_volume_cuboid&amp;step=step1"><small>算数 5年　約10分</small>直方体と 立方体の 体積（cm³）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g5_prism_cylinder&amp;step=step1"><small>算数 5年　約10分</small>角柱と 円柱（底面・側面・頂点・辺）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g5_unit_measure&amp;step=step1"><small>算数 5年　約10分</small>単位量あたりの 大きさ（こみぐあい）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g5_speed&amp;step=step1"><small>算数 5年　約10分</small>速さ（道のり÷時間＝速さ）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g5_ratio_intro&amp;step=step1"><small>算数 5年　約10分</small>割合の いみ（比べられる量÷もとにする量）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g5_percentage&amp;step=step1"><small>算数 5年　約10分</small>百分率と 歩合（割合・％・割の へんかん）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g5_ratio_calc&amp;step=step1"><small>算数 5年　約10分</small>割合を つかった 計算（もとにする量×割合）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g5_prop_intro&amp;step=step1"><small>算数 5年　約10分</small>比例（ともなって 変わる２つの量）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g5_average&amp;step=step1"><small>算数 5年　約10分</small>平均（合計÷個数＝ならした大きさ）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g5_band_pie_graph&amp;step=step1"><small>算数 5年　約10分</small>帯グラフと 円グラフ（割合の よみとり）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g6_frac_mul_int&amp;step=step1"><small>算数 6年　約10分</small>分数×整数（分子に かける）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g6_frac_div_int&amp;step=step1"><small>算数 6年　約10分</small>分数÷整数（分母に かける）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g6_frac_mul_frac&amp;step=step1"><small>算数 6年　約10分</small>分数×分数（分子同士・分母同士）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g6_frac_div_frac&amp;step=step1"><small>算数 6年　約10分</small>分数÷分数（わる数を 逆数にして かける）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g6_frac_mixed_calc&amp;step=step1"><small>算数 6年　約10分</small>分数と 小数・整数の けい算（分数になおす）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g6_letters_eq&amp;step=step1"><small>算数 6年　約10分</small>文字を使った 式（x や y を つかった式）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g6_symmetry_line&amp;step=step1"><small>算数 6年　約10分</small>線対称な 図形（対称の軸と 対応する点・辺）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g6_symmetry_point&amp;step=step1"><small>算数 6年　約10分</small>点対称な 図形（対称の中心と 180°回転）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g6_circle_area&amp;step=step1"><small>算数 6年　約10分</small>円の 面積（半径×半径×3.14）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g6_scale_draw&amp;step=step1"><small>算数 6年　約10分</small>拡大図と 縮図（辺の比と 角の大きさ）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g6_volume_prism_cyl&amp;step=step1"><small>算数 6年　約10分</small>角柱と 円柱の 体積（底面積×高さ）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g6_ratio_basic&amp;step=step1"><small>算数 6年　約10分</small>比と 比の値（a : b の 比の値 a÷b）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g6_ratio_equal&amp;step=step1"><small>算数 6年　約10分</small>等しい 比と 簡単な比（比を 簡単にする）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g6_ratio_app&amp;step=step1"><small>算数 6年　約10分</small>比の 利用（比例配分・全体を 分ける）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g6_prop_graph&amp;step=step1"><small>算数 6年　約10分</small>比例の グラフ（原点を 通る直線）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g6_inv_prop&amp;step=step1"><small>算数 6年　約10分</small>反比例（x × y ＝ 決まった数）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g6_data_represent&amp;step=step1"><small>算数 6年　約10分</small>代表値（平均値・中央値・最頻値）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g6_data_histogram&amp;step=step1"><small>算数 6年　約10分</small>柱状グラフ（度数分布表と ヒストグラム）</a></li>
+    <li data-time="10"><a href="../sansu/?unit=g6_comb_perm&amp;step=step1"><small>算数 6年　約10分</small>並べ方と 組み合わせ方（樹形図で 数える）</a></li>
+    <li data-time="10"><a href="../kokugo/kanji-yomi.html"><small>国語　約10分</small>漢字の読み</a></li>
+    <li data-time="10"><a href="../kokugo/kanji-kaki.html"><small>国語　約10分</small>漢字の書き取り</a></li>
+    <li data-time="10"><a href="../kokugo/kanji-bun.html"><small>国語　約10分</small>短文で漢字を書く</a></li>
+    <li data-time="10"><a href="../kokugo/kanji-diff.html"><small>国語　約10分</small>似た漢字を見分ける</a></li>
+    <li data-time="10"><a href="../kokugo/kanji-puzzle.html"><small>国語　約10分</small>漢字の組み立て</a></li>
+    <li data-time="10"><a href="../kokugo/kanji-okurigana.html"><small>国語　約10分</small>送りがな</a></li>
+    <li data-time="10"><a href="../seikatsu/?u=okane-1&amp;s=step1"><small>くらし　約10分</small>おかねを かぞえよう①　10円と 1円</a></li>
+    <li data-time="10"><a href="../seikatsu/?u=okane-2&amp;s=step1"><small>くらし　約10分</small>おかねを かぞえよう②　100円・10円・1円</a></li>
+    <li data-time="10"><a href="../seikatsu/?u=okane-3&amp;s=step1"><small>くらし　約10分</small>おかねを かぞえよう③　5円・50円・500円も</a></li>
+    <li data-time="10"><a href="../seikatsu/?u=okane-4&amp;s=step1"><small>くらし　約10分</small>ちょうど はらおう　ねふだを 見て おかねを えらぶ</a></li>
+    <li data-time="10"><a href="../seikatsu/?u=okane-5&amp;s=step1"><small>くらし　約10分</small>かいもの（あわせて いくら）　2つ かう・たりるかな</a></li>
+    <li data-time="10"><a href="../seikatsu/?u=okane-6&amp;s=step1"><small>くらし　約10分</small>おつりは いくら　100円・500円で はらう</a></li>
+    <li data-time="10"><a href="../seikatsu/?u=cal-1&amp;s=step1"><small>くらし　約10分</small>なんようび かな　カレンダーを よもう</a></li>
+    <li data-time="10"><a href="../seikatsu/?u=cal-2&amp;s=step1"><small>くらし　約10分</small>つぎの日・1しゅうかん あと　日にちを すすめる・もどす</a></li>
+  </ul>
+  <script>
+    const [term, time, step] = document.querySelectorAll("input, select");
+    const rows = [...document.querySelectorAll("li")];
+    const normalize = s => s.normalize("NFKC").replaceAll("時計","とけい").replaceAll("時間","じかん").replaceAll("お金","おかね");
+    function filter() {
+      const words = normalize(term.value.trim()).split(/\s+/);
+      let count = 0;
+      for (const row of rows) {
+        const a = row.firstElementChild;
+        const url = new URL(a.href);
+        const two = /puzzle|okurigana/.test(url.pathname);
+        row.hidden = (time.value && row.dataset.time !== time.value) ||
+          (two && step.value === "step3") || !words.every(w => normalize(row.textContent + (url.searchParams.get("unit")?.startsWith("clock_") ? " 時計 時間 時刻" : "")).includes(w));
+        if (row.hidden) continue;
+        count++;
+        const key = /bun|diff/.test(url.pathname) ? "l" : two || url.searchParams.has("u") ? "s" : "step";
+        url.searchParams.set(key, step.value);
+        a.href = url.href;
+      }
+      document.querySelector('[role=status]').textContent = count ? count + "件" : "見つかりません。語を短くするか、時間を「すべて」にしてください。";
+    }
+    document.addEventListener("input", filter);
+    filter();
+  </script>
+</header></body></html>

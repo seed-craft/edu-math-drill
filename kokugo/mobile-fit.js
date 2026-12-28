@@ -16,9 +16,10 @@
       /* ツールバー：ステップ名は短く1行に、ボタンは折り返して全部見せる */
       .pill-sub { display: none !important; }
       .step-pills, .level-tabs { display: flex; width: 100%; }
-      .step-pill, .level-tab { flex: 1; padding: 6px 4px; white-space: nowrap; }
+      .step-pill, .level-tab { flex: 1; min-width: 0; padding: 6px 3px; white-space: normal !important; overflow-wrap: anywhere; }
+      .level-tabs { min-width: 0; flex-wrap: wrap; }
       .top-toolbar { flex-wrap: wrap; padding: 10px; }
-      .toolbar-left { flex-wrap: wrap; width: 100%; gap: 8px; }
+      .toolbar-left { min-width: 0; flex-wrap: wrap; width: 100%; gap: 8px; }
       .toolbar-right { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
       .toolbar-right > *, .toolbar-actions > * { flex: 1 1 auto; justify-content: center; white-space: nowrap; }
       .drawer-toggle { white-space: nowrap; }

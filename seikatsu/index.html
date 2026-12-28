@@ -5,7 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>すっきりプリント くらし｜お金・カレンダーの無料プリント（特別支援にも）</title>
   <meta name="description" content="お金をかぞえる・ちょうど はらう・かいもの・おつり・カレンダーの無料プリント。なぞり→補助つき→自力の3ステップで、数字を変えて何枚でも。特別支援学級・家庭・放課後等デイサービスで使えます。" />
-  <link rel="canonical" href="https://edu-drill.com/seikatsu/" />
+  <!-- 単元を検証してから正規URLを一度だけ設定する。初期HTMLでは別のURLを指定しない。 -->
+  <script>
+    const unitCanonical = document.createElement("link");
+    unitCanonical.rel = "canonical";
+    document.head.appendChild(unitCanonical);
+  </script>
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="すっきりプリント" />
   <meta property="og:title" content="すっきりプリント くらし｜お金・カレンダーの無料プリント" />
@@ -176,7 +181,8 @@
   <aside class="sidebar no-print" id="sidebar">
     <button class="drawer-close" onclick="closeDrawer()" aria-label="閉じる">×</button>
     <div class="brand-box">
-      <div class="subject-switch"><a href="../">← トップ</a></div>
+      <div class="subject-switch"><a href="../">← トップ</a>
+        <a href="budget.html">あと いくら？</a></div>
       <div class="brand-kicker">SMALL-STEP WORKSHEETS</div>
       <div class="brand-main">すっきりプリント<br/>くらし（お金・カレンダー）</div>
       <div class="brand-count" id="unitCountLabel"></div>
@@ -210,6 +216,7 @@
 
   <div id="toastBox" style="display:none;position:fixed;bottom:24px;right:24px;background:#18181b;color:#fff;padding:10px 18px;border-radius:8px;font-size:0.85rem;font-weight:700;z-index:99;"></div>
 
+  <script src="../shared/worksheet-url.js"></script>
   <script>
   // ====================== 単元の一覧 ======================
   const UNITS = [
@@ -524,7 +531,11 @@
   function closeDrawer() { document.body.classList.remove("drawer-open"); }
 
   function updateURL() {
-    const url = new URL(location.href);
+    const url = new URL(location.pathname, location.origin);
+    const isIndex = !new URLSearchParams(location.search).has("u") && state.unit === UNITS[0].id && state.step === "step1" && state.seed === 1 && state.fold;
+    document.querySelector('link[rel=canonical]').href = "https://edu-drill.com/seikatsu/" + (isIndex ? "" : "?u=" + state.unit + "&s=step1");
+    if (isIndex && !location.search) return;
+    url.searchParams.set("big", worksheetBig() ? "1" : "0");
     url.searchParams.set("u", state.unit);
     url.searchParams.set("s", state.step);
     if (state.seed !== 1) url.searchParams.set("seed", state.seed); else url.searchParams.delete("seed");
@@ -533,7 +544,7 @@
   }
   function copyUnitLink() {
     updateURL();
-    (navigator.clipboard ? navigator.clipboard.writeText(location.href) : Promise.reject()).then(
+    (navigator.clipboard ? navigator.clipboard.writeText(worksheetLink()) : Promise.reject()).then(
       () => showToast("URLをコピーしました（同じ数字で開けます）"),
       () => showToast("コピーできませんでした。アドレス欄のURLを長押ししてコピーしてください"));
   }
@@ -556,5 +567,6 @@
   </script>
   <script src="../kokugo/mobile-fit.js"></script>
   <script src="../shared/big-mode.js"></script>
+  <script src="../shared/report.js"></script>
 </body>
 </html>
