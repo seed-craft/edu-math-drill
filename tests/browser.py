@@ -16,6 +16,7 @@ from draft import prepare
 
 base = 'https://edu-drill.com/'
 errors = []
+test_receiver = False
 
 
 def route(r):
@@ -31,7 +32,7 @@ def route(r):
     f = ROOT/u.path.lstrip('/')
     if f.is_dir():
         f = f/'index.html'
-    if f.name == 'report.js':
+    if f.name == 'report.js' and test_receiver:
         return r.fulfill(content_type="application/javascript",
                          body=f.read_text().replace('const endpoint = "";','const endpoint = "/feedback";'))
     return r.fulfill(path=str(f)) if f.is_file() else r.fulfill(status=404)
@@ -77,6 +78,11 @@ with tempfile.TemporaryDirectory() as folder, sync_playwright() as p:
         assert page.locator("link[rel=canonical]").get_attribute("href")==base+path
     visit("")
     page.click('a[href="units/"]')
+    page.fill("#term","小１ 足し算")
+    assert page.locator('li:visible a[href*="g1_add_10"]').count() == 1
+    page.emulate_media(media="print")
+    assert page.locator("li:visible").count() > 0
+    page.emulate_media(media="null")
     page.fill("#term","2年 時計")
     page.select_option("#step","step2")
     page.locator('li:visible a[href*="clock_after_cross"]').click()
@@ -151,11 +157,25 @@ with tempfile.TemporaryDirectory() as folder, sync_playwright() as p:
         for big,step in itertools.product(range(2),range(1,4)):
             visit(f"{subject}.html?step=step{step}&big={big}")
             assert page.locator("section").count()==5-big
+            assert not page.locator("dialog").count()
+            assert not page.get_by_text("誤り・要望を送る").count()
+            if subject=="kokugo/particle" and step==3:
+                assert not page.locator("section:not(:first-child) small").count()
+            if subject=="seikatsu/budget":
+                assert "＋" not in page.locator("article").inner_text()
+                assert "ひこう" in page.locator("#instruction").inner_text()
+            page.emulate_media(media="print")
+            assert page.locator(".paper-name").is_visible()
+            page.emulate_media(media="null")
             one_page()
             page.click("#answer")
+            assert page.locator("section:nth-child(2) .write").last.evaluate(
+                "x => getComputedStyle(x).borderStyle") == "double"
             one_page()
             page.reload()
             assert not page.evaluate("state.answers")
+    test_receiver = True
+    visit("seikatsu/budget.html")
     for _ in range(2):
         page.get_by_role("button",name="誤り・要望を送る",exact=True).click()
         page.select_option("[name=kind]","print")

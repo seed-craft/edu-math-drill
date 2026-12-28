@@ -32,13 +32,17 @@ for (const topic of ["story","budget","particle"]) for(let seed=1;seed<=6;seed++
   const ctx={document:{body:{dataset:{topic}},getElementById:()=>({})},URLSearchParams,location:{search:"?seed="+seed}};
   const rows = vm.runInNewContext(script+';state.answers=true; [0,1,2,3,4].map(exercise)',ctx);
   assert.equal(new Set(rows.map(x=>x[0])).size,5);
-  for(const [row, explanation] of rows){
+  const example = rows[0][0];
+  if (topic==="particle") for(const ch of ["は","を","へ"]) assert.ok(example.includes(">"+ch+"<"));
+  if (topic==="story") assert.ok(example.includes("＋") && example.includes("－"));
+  if (topic==="budget") assert.ok(example.includes("－") && !example.includes("＋"));
+  for(const [row, explanation] of rows.slice(1)){
     const cells = [...row.matchAll(/<span class="write">([^<]+)<\/span>/g)].map(m=>m[1]);
     if(topic==="particle"){
       const expected = /のむ|かく|はく|たべる/.test(row)?"を":/いく|かえる|むかう/.test(row)?"へ":"は";
       assert.deepEqual(cells,[expected]);
     }else{
-      const [a,b] = row.split("<div>")[0].match(/\d+/g).map(Number);
+      const [a,b] = row.split("<div")[0].match(/\d+/g).map(Number);
       const add = row.includes("もらった");
       assert.deepEqual(cells,[String(a),add?"＋":"－",String(b),String(add?a+b:a-b)]);
     }

@@ -14,6 +14,11 @@ article{background:white;padding:5%;border-radius:8px;font-size:1.12rem}
 .heading{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 strong{font-size:1.32em}
 #stage,b{border:1.5px solid;border-radius:6px;padding:0 6px;font-size:.9em}
+.paper-name{display:none}
+.models{display:flex;gap:1.4em;flex-wrap:wrap;font-weight:bold}
+.models>span,.equation{white-space:nowrap}
+.answer-key section:not(:first-child) .write:last-of-type,
+.answer-key section:not(:first-child) .equation .write:nth-of-type(2){border:4px double black;font-weight:900}
 section{display:flex;gap:1em;align-items:flex-start;border-top:1px solid #aaa;padding:1em 0;break-inside:avoid}
 section:first-child{border:2px solid;padding:.7em;border-radius:8px;margin-bottom:.7em}
 b{white-space:nowrap;text-align:center;min-width:2em}
@@ -24,18 +29,24 @@ footer{border-top:1px solid;padding-top:8px;font-size:12px}
 .large article{font-size:1.36rem}
 @media screen and (max-width:540px){
   main{padding:6px}article{padding:12px;font-size:1rem}
+  .models{display:grid;gap:.6em}
   section{display:block}b{display:inline-block;margin-bottom:4px}
   .large article{font-size:1.18rem}
   .write{min-width:1.87em;margin:.2em .06em}
 }
 @page{size:A4;margin:13mm}
 @media print{
+  body:not(.answer-key) .paper-name{display:flex;align-items:end;justify-content:flex-end;gap:3mm;font-size:12pt;height:10mm}
+  .paper-name span{width:75mm;border-bottom:1px solid}
+  .models{gap:6mm;font-size:.95em}
+  .models .write{min-width:9mm;height:10mm;margin:0 .12em}
   header{display:none}body{background:white;color:black}main,article{padding:0}
   article{font-size:14pt}.large article{font-size:17pt}
-  section{padding:5mm 0;min-height:39mm}section:first-child{padding:4mm;margin-bottom:4mm}
-  .large section{min-height:47mm}
+  section{padding:3mm 0;min-height:41mm}section:first-child{padding:4mm;margin-bottom:4mm}
+  .large section{min-height:49mm}
   .write{min-width:15mm;height:13mm}.large .write{min-width:18mm;height:16mm}
   #instruction{margin:2mm 0 4mm}
   [data-topic=particle] section{min-height:41mm}
   .large[data-topic=particle] section{min-height:50mm}
+  .answer-key small{font-size:.8em}
 }

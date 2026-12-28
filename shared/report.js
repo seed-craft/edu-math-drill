@@ -1,6 +1,7 @@
 // 送信先は運営者が管理する受信サービスの公開後に設定する。公開リポジトリに秘密は置かない。
 (() => {
   const endpoint = "";
+  if (!endpoint) return; // 未設定の間はボタンも送信フォームも作らない。
   const bar = document.querySelector(".toolbar-actions, .toolbar-right");
   if (!bar) return;
   const trigger = document.createElement("button");
@@ -43,22 +44,14 @@
   trigger.onclick = () => {
     form.reset();
     dialog.querySelector("p").textContent = document.title + " ／ " + state.unit;
-    send.textContent = endpoint ? "送信する" : "報告メモをコピー";
     send.disabled = false;
-    status.textContent = endpoint ? "運営者だけが確認します。保存期間は最大30日です。" :
-      "オンライン受付は準備中です。報告メモを手元にコピーできます。送信はされません。";
+    status.textContent = "運営者だけが確認します。保存期間は最大30日です。";
     dialog.showModal();
   };
   dialog.querySelector("[type=button]").onclick = () => dialog.close();
   form.onsubmit = async e => {
     e.preventDefault();
     const body = JSON.stringify(data());
-    if (!endpoint) {
-      const note = document.title + " " + form.elements.kind.selectedOptions[0].text + "\n" + body;
-      try { await navigator.clipboard.writeText(note); status.textContent = "コピーしました。未送信です。"; }
-      catch { prompt("報告メモ（未送信）", note); }
-      return;
-    }
     send.disabled = true;
     try {
       const r = await fetch(endpoint, {method:"POST", headers:{"Content-Type":"application/json"},

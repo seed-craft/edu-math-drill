@@ -14,17 +14,17 @@ const stage = {step1:"なぞって かこう", step2:"ヒントを みよう", s
 const box = (value, trace = false) =>
   '<span class="write' + (trace ? ' trace' : '') + '">' + value + '</span>';
 
-// 1組に各助詞を必ず含める。「は」でも意味が通る場合を避けるため、役割も指定する。
+// 1組に各助詞を必ず含める。ステップ3では問題ごとのヒントを外す。
 const sentences = [
   ["わたし", " ほんを よむ。", "は", "だれの はなし？"],
   ["ねこ", " ねて いる。", "は", "だれの はなし？"],
   ["うさぎ", " はねる。", "は", "だれの はなし？"],
-  ["みず", " のむ。", "を", "なにを？"],
-  ["え", " かく。", "を", "なにを？"],
-  ["くつ", " はく。", "を", "なにを？"],
-  ["うみ", " いく。", "へ", "どこへ？"],
-  ["いえ", " かえる。", "へ", "どこへ？"],
-  ["やま", " むかう。", "へ", "どこへ？"]
+  ["ぼくは みず", " のむ。", "を", "なにを？"],
+  ["わたしは え", " かく。", "を", "なにを？"],
+  ["ぼくは くつ", " はく。", "を", "なにを？"],
+  ["ぼくは うみ", " いく。", "へ", "どこへ？"],
+  ["わたしは いえ", " かえる。", "へ", "どこへ？"],
+  ["ぼくは やま", " むかう。", "へ", "どこへ？"]
 ];
 function exercise(i) {
   const example = i === 0, show = example || state.answers;
@@ -32,11 +32,14 @@ function exercise(i) {
   const hint = show || state.level !== "step3";
   const n = state.seed - 1;
   if (topic === "particle") {
-    const [pre, post, ans, clue] = example ? ["パン", " たべる。", "を", "なにを？"] :
+    if (example) {
+      return ['<div class="models"><span>いぬ' + box("は") + 'はしる。</span>' +
+        '<span>パン' + box("を") + 'たべる。</span><span>そと' + box("へ") + 'でる。</span></div>', ""];
+    }
+    const [pre, post, ans, clue] =
       sentences[3 * ((i + n - 1) % 3) + ((Math.floor((i - 1) / 3) + Math.floor(n / 3) + i - 1) % 3)];
     const reason = {は:"はなしの しゅやく。わ と よむよ。",を:"なにを するか。お と よむよ。",へ:"いきさき。え と よむよ。"}[ans];
-    const guide = {は:"はなしの しゅやく",を:"する ことの たいしょう",へ:"いきさき"}[ans];
-    return [pre + box(show || trace ? ans : "", trace) + post, show ? reason : hint ? clue : guide];
+    return [pre + box(show || trace ? ans : "", trace) + post, show ? reason : hint ? clue : ""];
   }
   const budget = topic === "budget";
   const add = !budget && (example || (i + n) % 2 === 0);
@@ -49,10 +52,16 @@ function exercise(i) {
     "あめが " + a + "こ。 " + b + (add ? "こ もらった。 いま なんこ？" : "こ たべた。 のこりは なんこ？");
   const equation = (hint ? box(a) : box("")) + box(show || trace ? op : "", trace)
     + (hint ? box(b) : box("")) + " ＝ " + box(show ? result : "") + " " + unit;
-  const reason = budget ? b + " ＋ " + result + " ＝ " + a + " で ぴったり。" :
+  const reason = budget ? "たりないのは " + result + "えん。" :
     add ? "もらうと ふえるから たすよ。" : "たべると へるから ひくよ。";
-  const clue = budget ? "もっている おかねに いくら たす？" : "ふえる？　へる？";
-  return [prompt + "<div>" + equation + "</div>", show ? reason : hint ? clue : ""];
+  const clue = budget ? "ねだん － もっている おかね" : "ふえる？　へる？";
+  if (example && !budget) {
+    return ['<div class="models"><span>3こ。2こ もらう。<br>3 ＋ 2 ＝ 5こ</span>' +
+      '<span>3こ。1こ たべる。<br>3 － 1 ＝ 2こ</span></div>', ""];
+  }
+  const help = show ? reason : hint ? clue : "";
+  return [prompt + '<div class="equation">' + equation + '</div>',
+          state.answers && budget && !example ? help + "　たしかめ　" + b + " ＋ " + result + " ＝ " + a : help];
 }
 
 function renderPractice() {
@@ -60,10 +69,11 @@ function renderPractice() {
   link.search = new URLSearchParams({step:state.level, seed:state.seed, big:Number(state.big)});
   history.replaceState(null, "", link);
   document.body.classList.toggle("large", state.big);
+  document.body.classList.toggle("answer-key", state.answers);
   byId("large").textContent = state.big ? "文字をふつうに" : "文字を大きく";
   byId("answer").textContent = state.answers ? "問題に戻る" : "先生用の答え";
   byId("print").textContent = (state.answers ? "答え" : "問題") + "をA4印刷";
-  byId("instruction").textContent = state.answers ? "先生用の答えと確かめ方" : directions;
+  byId("instruction").textContent = state.answers ? "先生用　太い二重枠が答えです。" : directions;
   byId("stage").textContent = state.answers ? "先生用" : stage[state.level];
   byId("version").textContent = "No." + state.seed + "　" + state.level;
   document.querySelectorAll("[data-step]").forEach(b =>
