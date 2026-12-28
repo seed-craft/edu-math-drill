@@ -234,6 +234,7 @@
     <div class="brand-box">
       <div class="subject-switch">
         <a href="../">← トップ</a>
+        <a href="./">国語一覧</a>
         <a href="kanji-yomi.html">国語（読み）</a>
         <a href="kanji-kaki.html">国語（単語）</a>
         <a href="kanji-bun.html" class="active">国語（短文）</a>
@@ -293,6 +294,7 @@
   <script src="kanji4-data.js"></script>
   <script src="kanji5-data.js"></script>
   <script src="kanji6-data.js"></script>
+  <script src="../shared/worksheet-url.js"></script>
   <script>
     const ALL_UNITS = [...KANJI_UNITS_G1, ...KANJI_UNITS_G2, ...KANJI_UNITS, ...KANJI_UNITS_G4, ...KANJI_UNITS_G5, ...KANJI_UNITS_G6];
     // 4年生の短文専用データ（全202字。通常は2文ずつ、最終単元のみ5文ずつ）。
@@ -674,7 +676,7 @@
           <div class="sheet-title-wrap">
             <span class="sheet-title">かんじ たんぶん ${circled(u.no)}</span>
             <span class="sheet-step-badge">${info.badge} ${info.sub}</span>
-            <span style="font-size:0.75rem; color:#71717a; font-weight:700;">（${uk}）</span>
+            <span style="font-size:0.75rem; color:#71717a; font-weight:700;">${isStep3 ? "" : "（" + uk + "）"}</span>
           </div>
           <div style="display:flex; align-items:flex-end; gap:16px;">
             <div class="name-line">なまえ</div>
@@ -693,6 +695,7 @@
 
     /* ---------- レンダリング ---------- */
     function render() {
+      syncWorksheet();
       const container = document.getElementById("sheetsContainer");
       if (state.level === "all") {
         container.innerHTML = ["step1", "step2", "step3"]
@@ -796,12 +799,7 @@
     function openDrawer() { document.body.classList.add("drawer-open"); }
     function closeDrawer() { document.body.classList.remove("drawer-open"); }
 
-    function copyUnitLink() {
-      const url = `${location.origin}${location.pathname}?u=${state.unit}&l=${state.level}`;
-      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(
-        () => showToast("単元のURLをコピーしました"),
-        () => showToast("コピーできませんでした。アドレス欄のURLを長押ししてコピーしてください"));
-    }
+
 
     function showToast(msg) {
       const t = document.getElementById("toastBox");
@@ -822,23 +820,13 @@
 
     // 初期化
     window.addEventListener("DOMContentLoaded", () => {
-      const params = new URLSearchParams(location.search);
-      if (params.get("u")) state.unit = params.get("u");
-      if (params.get("l")) state.level = params.get("l");
-
-      const u = getUnit(state.unit);
-      if (u && u.grade) {
-        state.gradeFilter = u.grade;
-        document.querySelectorAll(".grade-chip").forEach(c => {
-          c.classList.toggle("active", c.id === `chip-${u.grade}`);
-        });
-      }
-
+      restoreWorksheet();
       buildUnitList();
       setStep(state.level);
     });
   </script>
   <script src="mobile-fit.js"></script>
   <script src="../shared/big-mode.js"></script>
+  <script src="../shared/report.js"></script>
 </body>
 </html>

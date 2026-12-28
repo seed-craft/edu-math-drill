@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>すっきりプリント 算数｜小1〜小6 全単元の無料プリント（3ステップ）</title>
   <meta name="description" content="時計・くり上がり・筆算・九九・分数など小1〜小6の算数全単元。なぞり→補助つき→自力の3ステップと、数字を変えて何枚でも作れる無料プリント。こたえつき。" />
+  <!-- 単元を検証してから正規URLを一度だけ設定する。初期HTMLでは別のURLを指定しない。 -->
+  <script>
+    const unitCanonical = document.createElement("link");
+    unitCanonical.rel = "canonical";
+    document.head.appendChild(unitCanonical);
+  </script>
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="すっきりプリント" />
   <meta property="og:title" content="すっきりプリント 算数｜小1〜小6 全単元の無料プリント（3ステップ）" />
@@ -1196,6 +1202,7 @@
     <div class="brand-box">
       <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px;">
         <a href="../" style="flex:1 0 auto;text-align:center;text-decoration:none;font-size:0.7rem;font-weight:700;padding:5px 6px;border-radius:6px;background:#efede8;color:#57534e;">← トップ</a>
+        <a href="story.html">たす？ ひく？</a>
         <a href="./" style="flex:1 0 auto;text-align:center;text-decoration:none;font-size:0.7rem;font-weight:700;padding:5px 6px;border-radius:6px;background:#1c1917;color:#fff;">算数</a>
       </div>
       <div class="brand-kicker">SMALL-STEP WORKSHEETS</div>
@@ -1253,7 +1260,7 @@
           <button class="btn" onclick="shuffle()">数字を変える</button>
           <select id="answerMode" class="page-select" onchange="setAnswerMode(this.value)" title="印刷するもの">
             <option value="both">もんだい＋こたえ</option>
-            <option value="problems">もんだいだけ</option>
+            <option value="problems" selected>もんだいだけ</option>
             <option value="answers">こたえだけ</option>
           </select>
           <button class="btn" onclick="copyUnitLink()" title="この単元のURLをコピー">URLコピー</button>
@@ -1534,7 +1541,7 @@
       level: "step1",
       gradeFilter: "all",
       showAnswers: false,
-      answerMode: "both",
+      answerMode: "problems",
       baseSeed: 1
     };
 
@@ -1564,14 +1571,21 @@
     }
 
     function updateURLParams() {
-      const url = new URL(window.location.href);
+      const url = new URL(window.location.pathname || "/sansu/", window.location.href);
       url.searchParams.set("unit", state.unit);
       url.searchParams.set("step", state.level);
       const setOrDel = (k, v, def) => (v === def ? url.searchParams.delete(k) : url.searchParams.set(k, v));
       setOrDel("seed", String(state.baseSeed), "1");
-      setOrDel("ans", state.answerMode, "both");
+      setOrDel("ans", state.answerMode, "problems");
       const pc = document.getElementById("pageCount");
       setOrDel("pages", pc ? pc.value : "1", "1");
+      const canonical = document.querySelector('link[rel=canonical]');
+      if (canonical) {
+        const base = "https://edu-drill.com/sansu/";
+        const isIndex = !new URLSearchParams(window.location.search).has("unit") && state.unit === "clock_diff_same" && state.level === "step1" && url.searchParams.size === 2;
+        canonical.href = isIndex ? base : base + "?unit=" + state.unit + "&step=step1";
+        if (isIndex) return;
+      }
       window.history.replaceState({}, "", url);
     }
 
@@ -1612,7 +1626,6 @@
 
     function selectUnit(unitId) {
       state.unit = unitId;
-      updateURLParams();
       renderSidebar();
       render();
       closeDrawer();
@@ -1661,7 +1674,6 @@
       document.querySelectorAll(".step-pill").forEach(el => el.classList.remove("active"));
       const pill = document.getElementById("pill-" + stepId);
       if (pill) pill.classList.add("active");
-      updateURLParams();
       render();
     }
 
@@ -1687,7 +1699,14 @@
 
     function copyUnitLink() {
       updateURLParams();
-      const href = window.location.href;
+      const link = new URL(window.location.pathname, window.location.origin);
+      for (const key of ["seed", "ans", "pages"]) {
+        const value = new URLSearchParams(window.location.search).get(key);
+        if (value) link.searchParams.set(key, value);
+      }
+      link.searchParams.set("unit", state.unit);
+      link.searchParams.set("step", state.level);
+      const href = link.href;
       (navigator.clipboard ? navigator.clipboard.writeText(href) : Promise.reject())
         .then(() => showToast("この単元のURLをコピーしました（数字・印刷設定もそのまま開けます）"),
               () => { showToast("コピーできませんでした。アドレス欄のURLを長押ししてコピーしてください"); });
@@ -8034,20 +8053,24 @@ function addG5Units(unit, level, s, pageLabel) {
         <div class="problem-item" style="border-bottom:1px solid #e4e4e7; width:100%; padding:9px 0;">
           <div class="p-num">${it.isRei ? '<span class="rei-badge">れい</span>' : `(${idx})`}</div>
           <div style="display:flex; align-items:center; justify-content:space-between; width:100%;">
-            <svg width="180" height="32" viewBox="0 0 180 32">
+            <svg width="260" height="66" viewBox="-12 -1 204 52">
               <rect x="0" y="4" width="${it.pctA * 1.8}" height="24" fill="#e4e4e7" stroke="#18181b" />
               <rect x="${it.pctA * 1.8}" y="4" width="${it.pctB * 1.8}" height="24" fill="#d4d4d8" stroke="#18181b" />
               <rect x="${(it.pctA + it.pctB) * 1.8}" y="4" width="${it.pctC * 1.8}" height="24" fill="#f4f4f5" stroke="#18181b" />
               <text x="10" y="20" font-size="10" font-weight="bold">${it.itemA}</text>
               <text x="${it.pctA * 1.8 + 8}" y="20" font-size="10" font-weight="bold">${it.itemB}</text>
+              <text x="${(it.pctA + it.pctB + it.pctC / 2) * 1.8}" y="20" font-size="8" text-anchor="middle">その他</text>
+              ${Array.from({length:21}, (_, i) => `<path d="M${i*9} 28v${i%2 ? 3 : 6}" stroke="black"/>${i%2 ? "" : `<text x="${i*9}" y="44" text-anchor="middle" font-size="8">${i*5}</text>`}`).join("")}
             </svg>
             <div class="eq-row" style="font-size:1.05rem;">
-              <span>${it.itemA}の 割合：</span>
+              <span>${it.itemA}</span>
               <span class="box sm">${cellVal(it.pctA, tracePart)}</span>
               <span>％</span>
+              <span>${it.itemB}</span>
+              <span class="box sm">${cellVal(it.pctB, it.isRei)}</span><span>％</span>
             </div>
           </div>
-          ${showHint ? `<div style="font-size:0.75rem; color:#71717a; text-align:right;">(全体で100%)</div>` : ''}
+          ${showHint ? `<div style="font-size:0.75rem; color:#71717a; text-align:right;">(右の目もり − 左の目もり)</div>` : ''}
         </div>
       `;
     }).join('');
@@ -8986,6 +9009,8 @@ function addG6Units(unit, level, s, pageLabel) {
       { data: [3, 4, 5, 5, 8], med: 5, mod: 5, avg: 5 },
       { data: [2, 5, 5, 6, 7], med: 5, mod: 5, avg: 5 },
       { data: [1, 3, 3, 6, 7], med: 3, mod: 3, avg: 4 },
+      { data: [1, 1, 3, 6, 9], med: 3, mod: 1, avg: 4 },
+      { data: [1, 2, 5, 6, 6], med: 5, mod: 6, avg: 4 },
       { data: [4, 5, 6, 6, 9], med: 6, mod: 6, avg: 6 }
     ];
     const list = [{ data: [2, 3, 3, 5, 7], med: 3, mod: 3, avg: 4, isRei: true }];
@@ -9006,6 +9031,7 @@ function addG6Units(unit, level, s, pageLabel) {
           <div style="width:100%;">
             <div style="font-weight:700; margin-bottom:4px;">データ：${it.data.join(', ')}</div>
             <div class="eq-row" style="justify-content:flex-end; font-size:1.05rem; gap:10px;">
+              <div>平均値：<span class="box sm">${cellVal(it.avg, it.isRei)}</span></div>
               <div>中央値 (まんなか)：<span class="box sm">${cellVal(it.med, tracePart)}</span></div>
               <div>最頻値 (もっとも多い)：<span class="box sm">${cellVal(it.mod, it.isRei)}</span></div>
             </div>
@@ -9312,6 +9338,7 @@ function wrapSheet(title, pageLabel, gridClass, itemsHtml) {
     }
 
     function render() {
+      updateURLParams();
       const count = parseInt(document.getElementById('pageCount').value, 10);
       const container = document.getElementById('sheetsContainer');
       let html = '';
@@ -9378,5 +9405,6 @@ function wrapSheet(title, pageLabel, gridClass, itemsHtml) {
     renderSidebar();
     setStep(state.level);
   </script>
+  <script src="../shared/report.js"></script>
 </body>
 </html>
